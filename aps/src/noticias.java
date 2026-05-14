@@ -2,17 +2,17 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-class PaginaNoticia extends JFrame {
+class TelaNoticia extends JFrame {
     private int rodadaAtual;
     private double pontuacaoAcumulada;
     private ArrayList<QuestaoQuiz> listaDoRound;
 
-    public PaginaNoticia(int rodada, double pontuacao, ArrayList<QuestaoQuiz> lista) {
+    public TelaNoticia(int rodada, double pontuacao, ArrayList<QuestaoQuiz> lista) {
         this.rodadaAtual = rodada;
         this.pontuacaoAcumulada = pontuacao;
         this.listaDoRound = lista;
 
-        // Pega a questão atual baseada na rodada (rodada 1 = índice 0)
+        // Pega a questão atual baseada na rodada
         QuestaoQuiz questaoAtual = listaDoRound.get(rodadaAtual - 1);
 
         setTitle("SeraVerdade - Rodada " + rodadaAtual + " de 5");
@@ -35,24 +35,24 @@ class PaginaNoticia extends JFrame {
         add(scrollPane, BorderLayout.CENTER);
 
         JPanel painelEscolha = new JPanel(new FlowLayout(FlowLayout.CENTER, 30, 20));
-        JButton btnVerdadeiro = new JButton("Verdadeiro");
-        JButton btnFalso = new JButton("Falso");
+        JButton btVerdadeiro = new JButton("Verdadeiro");
+        JButton btFalso = new JButton("Falso");
 
-        btnVerdadeiro.setPreferredSize(new Dimension(140, 50));
-        btnFalso.setPreferredSize(new Dimension(140, 50));
+        btVerdadeiro.setPreferredSize(new Dimension(140, 50));
+        btFalso.setPreferredSize(new Dimension(140, 50));
 
-        painelEscolha.add(btnVerdadeiro);
-        painelEscolha.add(btnFalso);
+        painelEscolha.add(btVerdadeiro);
+        painelEscolha.add(btFalso);
         add(painelEscolha, BorderLayout.SOUTH);
 
-        // Ações: Passam a QUESTÃO e a LISTA para a próxima tela
-        btnVerdadeiro.addActionListener(e -> {
-            new PaginaJustificativa(questaoAtual, true, rodadaAtual, pontuacaoAcumulada, listaDoRound).setVisible(true);
+        // Passam a questao e a lista para a próxima tela
+        btVerdadeiro.addActionListener(e -> {
+            new TelaJustificativa(questaoAtual, true, rodadaAtual, pontuacaoAcumulada, listaDoRound).setVisible(true);
             this.dispose();
         });
 
-        btnFalso.addActionListener(e -> {
-            new PaginaJustificativa(questaoAtual, false, rodadaAtual, pontuacaoAcumulada, listaDoRound).setVisible(true);
+        btFalso.addActionListener(e -> {
+            new TelaJustificativa(questaoAtual, false, rodadaAtual, pontuacaoAcumulada, listaDoRound).setVisible(true);
             this.dispose();
         });
     }

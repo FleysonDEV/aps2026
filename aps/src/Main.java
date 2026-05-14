@@ -3,7 +3,7 @@ import javax.swing.*;
 public static void main(String[] args) {
     // Executa a interface na Thread de eventos do Swing
     SwingUtilities.invokeLater(() -> {
-        new SeraVerdadeHome().setVisible(true);
+        new SeraVerdadePrincipal().setVisible(true);
     });
 
 }
